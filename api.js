@@ -14,6 +14,15 @@ const API_KEY = process.env.API_KEY;
 
 app.use(express.json());
 
+// ── CORS ──────────────────────────────────────────────────────────────────────
+app.use((req, res, next) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Api-Key');
+  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  next();
+});
+
 // ── Auth middleware ───────────────────────────────────────────────────────────
 app.use((req, res, next) => {
   if (!API_KEY) return next(); // no key configured → open (dev mode)
