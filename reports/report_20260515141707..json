@@ -1,0 +1,2148 @@
+{
+  "serverProfile": {
+    "capturedAt": "2026-05-15T13:17:46.710Z",
+    "server": {
+      "ip": "152.42.207.225",
+      "hostname": "vpn-server-benchmarking",
+      "os": "Ubuntu 24.04.3 LTS",
+      "kernel": "6.8.0-71-generic",
+      "uptimeSecs": 8812,
+      "uptimeHuman": "2h 26m",
+      "loadAvg": {
+        "1m": 0.27,
+        "5m": 0.36,
+        "15m": 0.44
+      }
+    },
+    "hardware": {
+      "cpuCores": 1,
+      "cpuModel": "DO-Regular",
+      "cpuFreqGhz": 2.49,
+      "cryptoAes256Mbps": null,
+      "cryptoChacha20Mbps": null,
+      "perPeerMemEstimateMb": 5,
+      "ram": {
+        "totalMb": 1968,
+        "usedMb": 649,
+        "freeMb": 269,
+        "availableMb": 1318,
+        "usedPercent": 33
+      },
+      "disk": {
+        "totalGb": 48,
+        "freeGb": 44,
+        "usedPercent": 8.3
+      }
+    },
+    "network": {
+      "mtu": 1500,
+      "nicSpeedMbps": 1000,
+      "downloadMbps": 3083.91,
+      "uploadMbps": 1814.74,
+      "effectiveMbps": 3083.91,
+      "bandwidthCeilingMbps": 2467.1
+    },
+    "vpn": {
+      "wireguard": {
+        "available": true,
+        "interfaces": [
+          "wg0"
+        ],
+        "currentPeers": 0,
+        "listenPort": 51820
+      },
+      "amneziawg": {
+        "available": true,
+        "interfaces": [
+          "awg0"
+        ],
+        "currentPeers": 0,
+        "listenPort": 51821
+      },
+      "openvpn": {
+        "available": true
+      }
+    },
+    "capacityBaseline": {
+      "note": "Static pre-test estimates — load-test report has measured values",
+      "estMaxActivePeersByCpu": 300,
+      "estMaxPeersByRam": 210,
+      "estMaxActivePeersByBandwidth": 2467,
+      "estMaxRegisteredUsersByBandwidth": 7049,
+      "cryptoCapPeers": null,
+      "estSafeActivePeers": 210,
+      "bindingConstraint": "RAM"
+    }
+  },
+  "summary": {
+    "testDuration": "8.5 minutes",
+    "peers": {
+      "wg": 25,
+      "awg": 25,
+      "total": 50
+    },
+    "maxStablePeers": 0,
+    "peakCPU": 41,
+    "avgCPU": 7.5,
+    "peakMemPercent": 32.7,
+    "wg": {
+      "peakThroughputMbps": 13.91,
+      "avgThroughputMbps": 10.82,
+      "mbpsPerPeer": 0.433,
+      "peakPeers": 25
+    },
+    "awg": {
+      "peakThroughputMbps": 12.97,
+      "avgThroughputMbps": 10.08,
+      "mbpsPerPeer": 0.403,
+      "peakPeers": 25,
+      "overheadVsWG": -6.9
+    },
+    "eth0PeakMbps": 28.45,
+    "packetDropsOccurred": false,
+    "firstDropAt": null,
+    "degradation": null,
+    "speedProbe": {
+      "nicSpeedMbps": 1000,
+      "downloadMbps": 3083.91,
+      "uploadMbps": 1814.74,
+      "pingMs": 1.918,
+      "effectiveMbps": 3083.91
+    },
+    "baselineLatency": {
+      "minMs": 0.537,
+      "avgMs": 0.974,
+      "maxMs": 2.105,
+      "jitterMs": 0.609,
+      "lossPercent": 0
+    },
+    "latencyUnderLoad": {
+      "minMs": 0.46,
+      "avgMs": 2.98,
+      "maxMs": 99.7,
+      "jitterMs": 4.37,
+      "lossPercent": 0,
+      "sampledPeers": 10
+    },
+    "waveLatencyLog": [
+      {
+        "waveNum": 1,
+        "totalPeers": 50,
+        "wg": {
+          "minMs": 0.46,
+          "avgMs": 2.98,
+          "maxMs": 99.7,
+          "jitterMs": 4.37,
+          "lossPercent": 0,
+          "sampledPeers": 10
+        },
+        "awg": {
+          "minMs": 0.73,
+          "avgMs": 1.24,
+          "maxMs": 9.22,
+          "jitterMs": 0.58,
+          "lossPercent": 0,
+          "sampledPeers": 10
+        }
+      }
+    ],
+    "grading": {
+      "score": 63,
+      "grade": "C",
+      "goNoGo": "CONDITIONAL",
+      "breakdown": {
+        "bandwidth": {
+          "points": 30,
+          "max": 30,
+          "label": "Exceptional (≥1 Gbps)"
+        },
+        "peers": {
+          "points": 0,
+          "max": 30,
+          "label": "Poor (<10 peers)"
+        },
+        "latency": {
+          "points": 20,
+          "max": 20,
+          "label": "Excellent (≤10ms tunnel avg)"
+        },
+        "stability": {
+          "points": 13,
+          "max": 20,
+          "label": "Degradation at high load (100% of peers)"
+        }
+      },
+      "gamingSuitability": {
+        "suitable": true,
+        "tier": "excellent",
+        "label": "Excellent — jitter 4.4ms, 3ms latency, 0% loss"
+      }
+    },
+    "hardLimits": {
+      "cpuCeilingPeers": 98,
+      "bandwidthCeilingMbps": 2467.13,
+      "rawBandwidthMbps": 3083.91,
+      "nicSpeedMbps": 1000,
+      "bindingConstraint": "CPU",
+      "peakJitterMs": 4.37,
+      "peakLatencyMs": 3,
+      "peakLossPct": 0
+    },
+    "capacityEstimate": {
+      "bandwidthCeilingMbps": 2467.13,
+      "cpuCapPeers": 98,
+      "monthlyCapGb": null,
+      "profiles": [
+        {
+          "key": "gaming",
+          "label": "Online gaming",
+          "mbpsPerUser": 3,
+          "concurrencyRatio": 0.25,
+          "concurrentCap": 98,
+          "registeredCap": 392,
+          "monthlyUsers": null,
+          "bottleneck": "CPU",
+          "suitable": true,
+          "suitabilityNote": "jitter 4.4ms, latency 3ms, loss 0.0%"
+        },
+        {
+          "key": "voip",
+          "label": "VoIP / video calling",
+          "mbpsPerUser": 1.5,
+          "concurrencyRatio": 0.12,
+          "concurrentCap": 98,
+          "registeredCap": 817,
+          "monthlyUsers": null,
+          "bottleneck": "CPU",
+          "suitable": true,
+          "suitabilityNote": "jitter 4.4ms, latency 3ms, loss 0.0%"
+        },
+        {
+          "key": "light",
+          "label": "Light browsing / messaging",
+          "mbpsPerUser": 0.5,
+          "concurrencyRatio": 0.1,
+          "concurrentCap": 98,
+          "registeredCap": 980,
+          "monthlyUsers": null,
+          "bottleneck": "CPU",
+          "suitable": true,
+          "suitabilityNote": null
+        },
+        {
+          "key": "hd",
+          "label": "HD streaming (1080p)",
+          "mbpsPerUser": 5,
+          "concurrencyRatio": 0.18,
+          "concurrentCap": 98,
+          "registeredCap": 544,
+          "monthlyUsers": null,
+          "bottleneck": "CPU",
+          "suitable": true,
+          "suitabilityNote": null
+        },
+        {
+          "key": "4k",
+          "label": "4K streaming",
+          "mbpsPerUser": 15,
+          "concurrencyRatio": 0.18,
+          "concurrentCap": 98,
+          "registeredCap": 544,
+          "monthlyUsers": null,
+          "bottleneck": "CPU",
+          "suitable": true,
+          "suitabilityNote": null
+        },
+        {
+          "key": "8k",
+          "label": "8K streaming",
+          "mbpsPerUser": 50,
+          "concurrencyRatio": 0.12,
+          "concurrentCap": 49,
+          "registeredCap": 408,
+          "monthlyUsers": null,
+          "bottleneck": "bandwidth",
+          "suitable": true,
+          "suitabilityNote": null
+        },
+        {
+          "key": "download",
+          "label": "Heavy downloads / P2P",
+          "mbpsPerUser": 50,
+          "concurrencyRatio": 0.25,
+          "concurrentCap": 49,
+          "registeredCap": 196,
+          "monthlyUsers": null,
+          "bottleneck": "bandwidth",
+          "suitable": true,
+          "suitabilityNote": null
+        },
+        {
+          "key": "mixed",
+          "label": "Mixed realistic (recommended)",
+          "mbpsPerUser": 8,
+          "concurrencyRatio": 0.35,
+          "concurrentCap": 98,
+          "registeredCap": 280,
+          "monthlyUsers": null,
+          "bottleneck": "CPU",
+          "suitable": true,
+          "suitabilityNote": null
+        }
+      ],
+      "wg": "~88–108 concurrent peers (mixed-use estimate)",
+      "combined": "~88–108 concurrent peers (mixed-use estimate)"
+    },
+    "recommendation": "Server has significant headroom at current tested load. Peak CPU was only 41%. Safe to increase peer counts or use this server for higher loads. AmneziaWG adds 6.9% lighter per-peer overhead vs WireGuard. Excellent for latency-sensitive workloads (gaming, VoIP)."
+  },
+  "snapshots": [
+    {
+      "timestamp": "2026-05-15T13:17:58.000Z",
+      "rawTimestamp": 1778851078,
+      "cpu": 0,
+      "memUsed": 642,
+      "memTotal": 1968,
+      "memPercent": 32.6,
+      "loadAvg": 0.23,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8114637900,
+        "txBytes": 148561836,
+        "handshakes": 25,
+        "rxMbps": 0,
+        "txMbps": 0
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7663508694,
+        "txBytes": 42987037,
+        "rxMbps": 0,
+        "txMbps": 0
+      },
+      "eth0": {
+        "rxBytes": 17837262108,
+        "txBytes": 640027628,
+        "rxMbps": 0,
+        "txMbps": 0
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:18:08.000Z",
+      "rawTimestamp": 1778851088,
+      "cpu": 1,
+      "memUsed": 642,
+      "memTotal": 1968,
+      "memPercent": 32.6,
+      "loadAvg": 0.19,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8114637900,
+        "txBytes": 148561836,
+        "handshakes": 25,
+        "rxMbps": 0,
+        "txMbps": 0
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7663508694,
+        "txBytes": 42987037,
+        "rxMbps": 0,
+        "txMbps": 0
+      },
+      "eth0": {
+        "rxBytes": 17837279771,
+        "txBytes": 640044831,
+        "rxMbps": 0.0141304,
+        "txMbps": 0.0137624
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:18:18.000Z",
+      "rawTimestamp": 1778851098,
+      "cpu": 41,
+      "memUsed": 643,
+      "memTotal": 1968,
+      "memPercent": 32.7,
+      "loadAvg": 0.16,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8114638380,
+        "txBytes": 148561836,
+        "handshakes": 25,
+        "rxMbps": 0.000384,
+        "txMbps": 0
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7663508694,
+        "txBytes": 42987037,
+        "rxMbps": 0,
+        "txMbps": 0
+      },
+      "eth0": {
+        "rxBytes": 17837285829,
+        "txBytes": 640049120,
+        "rxMbps": 0.0048464,
+        "txMbps": 0.0034312
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:18:28.000Z",
+      "rawTimestamp": 1778851108,
+      "cpu": 2,
+      "memUsed": 621,
+      "memTotal": 1968,
+      "memPercent": 31.6,
+      "loadAvg": 0.14,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8114638700,
+        "txBytes": 148561836,
+        "handshakes": 25,
+        "rxMbps": 0.000256,
+        "txMbps": 0
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7663508694,
+        "txBytes": 42987037,
+        "rxMbps": 0,
+        "txMbps": 0
+      },
+      "eth0": {
+        "rxBytes": 17837293935,
+        "txBytes": 640063183,
+        "rxMbps": 0.0064848,
+        "txMbps": 0.0112504
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:18:38.000Z",
+      "rawTimestamp": 1778851118,
+      "cpu": 5,
+      "memUsed": 607,
+      "memTotal": 1968,
+      "memPercent": 30.8,
+      "loadAvg": 0.12,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8114638700,
+        "txBytes": 148561836,
+        "handshakes": 25,
+        "rxMbps": 0,
+        "txMbps": 0
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7663508694,
+        "txBytes": 42987037,
+        "rxMbps": 0,
+        "txMbps": 0
+      },
+      "eth0": {
+        "rxBytes": 17837304012,
+        "txBytes": 640079589,
+        "rxMbps": 0.0080616,
+        "txMbps": 0.0131248
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:18:48.000Z",
+      "rawTimestamp": 1778851128,
+      "cpu": 1,
+      "memUsed": 607,
+      "memTotal": 1968,
+      "memPercent": 30.8,
+      "loadAvg": 0.1,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8114639500,
+        "txBytes": 148561836,
+        "handshakes": 25,
+        "rxMbps": 0.00064,
+        "txMbps": 0
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7663508694,
+        "txBytes": 42987037,
+        "rxMbps": 0,
+        "txMbps": 0
+      },
+      "eth0": {
+        "rxBytes": 17837309462,
+        "txBytes": 640081223,
+        "rxMbps": 0.00436,
+        "txMbps": 0.0013072
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:18:58.000Z",
+      "rawTimestamp": 1778851138,
+      "cpu": 1,
+      "memUsed": 607,
+      "memTotal": 1968,
+      "memPercent": 30.8,
+      "loadAvg": 0.08,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8114639500,
+        "txBytes": 148561836,
+        "handshakes": 25,
+        "rxMbps": 0,
+        "txMbps": 0
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7663508694,
+        "txBytes": 42987037,
+        "rxMbps": 0,
+        "txMbps": 0
+      },
+      "eth0": {
+        "rxBytes": 17837310432,
+        "txBytes": 640082297,
+        "rxMbps": 0.000776,
+        "txMbps": 0.0008592
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:19:08.000Z",
+      "rawTimestamp": 1778851148,
+      "cpu": 1,
+      "memUsed": 600,
+      "memTotal": 1968,
+      "memPercent": 30.5,
+      "loadAvg": 0.07,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8114639980,
+        "txBytes": 148561836,
+        "handshakes": 25,
+        "rxMbps": 0.000384,
+        "txMbps": 0
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7663508694,
+        "txBytes": 42987037,
+        "rxMbps": 0,
+        "txMbps": 0
+      },
+      "eth0": {
+        "rxBytes": 17837313552,
+        "txBytes": 640083263,
+        "rxMbps": 0.002496,
+        "txMbps": 0.0007728
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:19:18.000Z",
+      "rawTimestamp": 1778851158,
+      "cpu": 1,
+      "memUsed": 600,
+      "memTotal": 1968,
+      "memPercent": 30.5,
+      "loadAvg": 0.06,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8114640300,
+        "txBytes": 148561836,
+        "handshakes": 25,
+        "rxMbps": 0.000256,
+        "txMbps": 0
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7663508694,
+        "txBytes": 42987037,
+        "rxMbps": 0,
+        "txMbps": 0
+      },
+      "eth0": {
+        "rxBytes": 17837316268,
+        "txBytes": 640084445,
+        "rxMbps": 0.0021728,
+        "txMbps": 0.0009456
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:19:28.000Z",
+      "rawTimestamp": 1778851168,
+      "cpu": 9.1,
+      "memUsed": 600,
+      "memTotal": 1968,
+      "memPercent": 30.5,
+      "loadAvg": 0.05,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8115345416,
+        "txBytes": 148594860,
+        "handshakes": 25,
+        "rxMbps": 0.5640928,
+        "txMbps": 0.0264192
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7664173759,
+        "txBytes": 42994668,
+        "rxMbps": 0.532052,
+        "txMbps": 0.0061048
+      },
+      "eth0": {
+        "rxBytes": 17838775386,
+        "txBytes": 640154297,
+        "rxMbps": 1.1672944,
+        "txMbps": 0.0558816
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:19:38.000Z",
+      "rawTimestamp": 1778851178,
+      "cpu": 7,
+      "memUsed": 606,
+      "memTotal": 1968,
+      "memPercent": 30.8,
+      "loadAvg": 0.04,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8124133128,
+        "txBytes": 149128140,
+        "handshakes": 25,
+        "rxMbps": 7.0301696,
+        "txMbps": 0.426624
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7672360228,
+        "txBytes": 43050194,
+        "rxMbps": 6.5491752,
+        "txMbps": 0.0444208
+      },
+      "eth0": {
+        "rxBytes": 17856875422,
+        "txBytes": 641081045,
+        "rxMbps": 14.4800288,
+        "txMbps": 0.7413984
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:19:48.000Z",
+      "rawTimestamp": 1778851188,
+      "cpu": 6.1,
+      "memUsed": 610,
+      "memTotal": 1968,
+      "memPercent": 31,
+      "loadAvg": 0.03,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8138616188,
+        "txBytes": 149834892,
+        "handshakes": 25,
+        "rxMbps": 11.586448,
+        "txMbps": 0.5654016
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7685284659,
+        "txBytes": 43126834,
+        "rxMbps": 10.3395448,
+        "txMbps": 0.061312
+      },
+      "eth0": {
+        "rxBytes": 17885832384,
+        "txBytes": 642290933,
+        "rxMbps": 23.1655696,
+        "txMbps": 0.9679104
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:19:58.000Z",
+      "rawTimestamp": 1778851198,
+      "cpu": 8.1,
+      "memUsed": 615,
+      "memTotal": 1968,
+      "memPercent": 31.3,
+      "loadAvg": 0.03,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8155178768,
+        "txBytes": 150296072,
+        "handshakes": 25,
+        "rxMbps": 13.250064,
+        "txMbps": 0.368944
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7701371843,
+        "txBytes": 43222275,
+        "rxMbps": 12.8697472,
+        "txMbps": 0.0763528
+      },
+      "eth0": {
+        "rxBytes": 17920465084,
+        "txBytes": 643215788,
+        "rxMbps": 27.70616,
+        "txMbps": 0.739884
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:20:08.000Z",
+      "rawTimestamp": 1778851208,
+      "cpu": 10.1,
+      "memUsed": 615,
+      "memTotal": 1968,
+      "memPercent": 31.3,
+      "loadAvg": 0.02,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8172157448,
+        "txBytes": 150706760,
+        "handshakes": 25,
+        "rxMbps": 13.582944,
+        "txMbps": 0.3285504
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7717129103,
+        "txBytes": 43368395,
+        "rxMbps": 12.605808,
+        "txMbps": 0.116896
+      },
+      "eth0": {
+        "rxBytes": 17954848787,
+        "txBytes": 644207973,
+        "rxMbps": 27.5069624,
+        "txMbps": 0.793748
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:20:18.000Z",
+      "rawTimestamp": 1778851218,
+      "cpu": 8,
+      "memUsed": 617,
+      "memTotal": 1968,
+      "memPercent": 31.4,
+      "loadAvg": 0.5,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8188579568,
+        "txBytes": 151106696,
+        "handshakes": 25,
+        "rxMbps": 13.137696,
+        "txMbps": 0.3199488
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7733157055,
+        "txBytes": 43515775,
+        "rxMbps": 12.8223616,
+        "txMbps": 0.117904
+      },
+      "eth0": {
+        "rxBytes": 17989216261,
+        "txBytes": 645178107,
+        "rxMbps": 27.4939792,
+        "txMbps": 0.7761072
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:20:28.000Z",
+      "rawTimestamp": 1778851228,
+      "cpu": 7.1,
+      "memUsed": 617,
+      "memTotal": 1968,
+      "memPercent": 31.4,
+      "loadAvg": 0.42,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8205140268,
+        "txBytes": 151481256,
+        "handshakes": 25,
+        "rxMbps": 13.24856,
+        "txMbps": 0.299648
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7748749827,
+        "txBytes": 43629719,
+        "rxMbps": 12.4742176,
+        "txMbps": 0.0911552
+      },
+      "eth0": {
+        "rxBytes": 18023153885,
+        "txBytes": 646022269,
+        "rxMbps": 27.1500992,
+        "txMbps": 0.6753296
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:20:38.000Z",
+      "rawTimestamp": 1778851238,
+      "cpu": 7.1,
+      "memUsed": 618,
+      "memTotal": 1968,
+      "memPercent": 31.4,
+      "loadAvg": 0.36,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8221703704,
+        "txBytes": 151864648,
+        "handshakes": 25,
+        "rxMbps": 13.2507488,
+        "txMbps": 0.3067136
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7764480627,
+        "txBytes": 43744623,
+        "rxMbps": 12.58464,
+        "txMbps": 0.0919232
+      },
+      "eth0": {
+        "rxBytes": 18057240363,
+        "txBytes": 646877717,
+        "rxMbps": 27.2691824,
+        "txMbps": 0.6843584
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:20:48.000Z",
+      "rawTimestamp": 1778851248,
+      "cpu": 9.1,
+      "memUsed": 619,
+      "memTotal": 1968,
+      "memPercent": 31.5,
+      "loadAvg": 0.3,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8238383680,
+        "txBytes": 152227816,
+        "handshakes": 25,
+        "rxMbps": 13.3439808,
+        "txMbps": 0.2905344
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7780324135,
+        "txBytes": 43851639,
+        "rxMbps": 12.6748064,
+        "txMbps": 0.0856128
+      },
+      "eth0": {
+        "rxBytes": 18091608477,
+        "txBytes": 647684123,
+        "rxMbps": 27.4944912,
+        "txMbps": 0.6451248
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:20:58.000Z",
+      "rawTimestamp": 1778851258,
+      "cpu": 7.1,
+      "memUsed": 619,
+      "memTotal": 1968,
+      "memPercent": 31.5,
+      "loadAvg": 0.26,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8255105688,
+        "txBytes": 152600520,
+        "handshakes": 25,
+        "rxMbps": 13.3776064,
+        "txMbps": 0.2981632
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7796024051,
+        "txBytes": 43945851,
+        "rxMbps": 12.5599328,
+        "txMbps": 0.0753696
+      },
+      "eth0": {
+        "rxBytes": 18125693339,
+        "txBytes": 648467693,
+        "rxMbps": 27.2678896,
+        "txMbps": 0.626856
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:21:08.000Z",
+      "rawTimestamp": 1778851268,
+      "cpu": 7,
+      "memUsed": 619,
+      "memTotal": 1968,
+      "memPercent": 31.5,
+      "loadAvg": 0.22,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8271395928,
+        "txBytes": 152955144,
+        "handshakes": 25,
+        "rxMbps": 13.032192,
+        "txMbps": 0.2836992
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7811844695,
+        "txBytes": 44035983,
+        "rxMbps": 12.6565152,
+        "txMbps": 0.0721056
+      },
+      "eth0": {
+        "rxBytes": 18159776997,
+        "txBytes": 649219539,
+        "rxMbps": 27.2669264,
+        "txMbps": 0.6014768
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:21:18.000Z",
+      "rawTimestamp": 1778851278,
+      "cpu": 7,
+      "memUsed": 619,
+      "memTotal": 1968,
+      "memPercent": 31.5,
+      "loadAvg": 0.33,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8287946328,
+        "txBytes": 153318216,
+        "handshakes": 25,
+        "rxMbps": 13.24032,
+        "txMbps": 0.2904576
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7827277235,
+        "txBytes": 44130075,
+        "rxMbps": 12.346032,
+        "txMbps": 0.0752736
+      },
+      "eth0": {
+        "rxBytes": 18193427431,
+        "txBytes": 649989083,
+        "rxMbps": 26.9203472,
+        "txMbps": 0.6156352
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:21:28.000Z",
+      "rawTimestamp": 1778851288,
+      "cpu": 10,
+      "memUsed": 620,
+      "memTotal": 1968,
+      "memPercent": 31.5,
+      "loadAvg": 0.28,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8304562068,
+        "txBytes": 153668904,
+        "handshakes": 25,
+        "rxMbps": 13.292592,
+        "txMbps": 0.2805504
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7843219843,
+        "txBytes": 44212659,
+        "rxMbps": 12.7540864,
+        "txMbps": 0.0660672
+      },
+      "eth0": {
+        "rxBytes": 18227934819,
+        "txBytes": 650713483,
+        "rxMbps": 27.6059104,
+        "txMbps": 0.57952
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:21:38.000Z",
+      "rawTimestamp": 1778851298,
+      "cpu": 13.4,
+      "memUsed": 621,
+      "memTotal": 1968,
+      "memPercent": 31.6,
+      "loadAvg": 0.24,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8321481468,
+        "txBytes": 154036008,
+        "handshakes": 25,
+        "rxMbps": 13.53552,
+        "txMbps": 0.2936832
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7858767615,
+        "txBytes": 44293571,
+        "rxMbps": 12.4382176,
+        "txMbps": 0.0647296
+      },
+      "eth0": {
+        "rxBytes": 18262156983,
+        "txBytes": 651456961,
+        "rxMbps": 27.3777312,
+        "txMbps": 0.5947824
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:21:48.000Z",
+      "rawTimestamp": 1778851308,
+      "cpu": 9,
+      "memUsed": 622,
+      "memTotal": 1968,
+      "memPercent": 31.6,
+      "loadAvg": 0.2,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8337779472,
+        "txBytes": 154389480,
+        "handshakes": 25,
+        "rxMbps": 13.0384032,
+        "txMbps": 0.2827776
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7874719003,
+        "txBytes": 44382855,
+        "rxMbps": 12.7611104,
+        "txMbps": 0.0714272
+      },
+      "eth0": {
+        "rxBytes": 18296520863,
+        "txBytes": 652208359,
+        "rxMbps": 27.491104,
+        "txMbps": 0.6011184
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:21:58.000Z",
+      "rawTimestamp": 1778851318,
+      "cpu": 7.9,
+      "memUsed": 623,
+      "memTotal": 1968,
+      "memPercent": 31.7,
+      "loadAvg": 0.17,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8354186928,
+        "txBytes": 154741328,
+        "handshakes": 25,
+        "rxMbps": 13.1259648,
+        "txMbps": 0.2814784
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7889895191,
+        "txBytes": 44479523,
+        "rxMbps": 12.1409504,
+        "txMbps": 0.0773344
+      },
+      "eth0": {
+        "rxBytes": 18329858258,
+        "txBytes": 652973853,
+        "rxMbps": 26.669916,
+        "txMbps": 0.6123952
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:22:08.000Z",
+      "rawTimestamp": 1778851328,
+      "cpu": 6.1,
+      "memUsed": 625,
+      "memTotal": 1968,
+      "memPercent": 31.8,
+      "loadAvg": 0.14,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8371027008,
+        "txBytes": 155110340,
+        "handshakes": 25,
+        "rxMbps": 13.472064,
+        "txMbps": 0.2952096
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7905994695,
+        "txBytes": 44580063,
+        "rxMbps": 12.8796032,
+        "txMbps": 0.080432
+      },
+      "eth0": {
+        "rxBytes": 18364545734,
+        "txBytes": 653785960,
+        "rxMbps": 27.7499808,
+        "txMbps": 0.6496856
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:22:18.000Z",
+      "rawTimestamp": 1778851338,
+      "cpu": 9.1,
+      "memUsed": 626,
+      "memTotal": 1968,
+      "memPercent": 31.8,
+      "loadAvg": 0.12,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8387726208,
+        "txBytes": 155500676,
+        "handshakes": 25,
+        "rxMbps": 13.35936,
+        "txMbps": 0.3122688
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7921862819,
+        "txBytes": 44699727,
+        "rxMbps": 12.6944992,
+        "txMbps": 0.0957312
+      },
+      "eth0": {
+        "rxBytes": 18399055046,
+        "txBytes": 654668632,
+        "rxMbps": 27.6074496,
+        "txMbps": 0.7061376
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:22:28.000Z",
+      "rawTimestamp": 1778851348,
+      "cpu": 7.1,
+      "memUsed": 627,
+      "memTotal": 1968,
+      "memPercent": 31.9,
+      "loadAvg": 0.1,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8404283868,
+        "txBytes": 155861540,
+        "handshakes": 25,
+        "rxMbps": 13.246128,
+        "txMbps": 0.2886912
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7937682511,
+        "txBytes": 44788231,
+        "rxMbps": 12.6557536,
+        "txMbps": 0.0708032
+      },
+      "eth0": {
+        "rxBytes": 18433417594,
+        "txBytes": 655427128,
+        "rxMbps": 27.4900384,
+        "txMbps": 0.6067968
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:22:38.000Z",
+      "rawTimestamp": 1778851358,
+      "cpu": 7,
+      "memUsed": 627,
+      "memTotal": 1968,
+      "memPercent": 31.9,
+      "loadAvg": 0.08,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8420702388,
+        "txBytes": 156209732,
+        "handshakes": 25,
+        "rxMbps": 13.134816,
+        "txMbps": 0.2785536
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7952979219,
+        "txBytes": 44866659,
+        "rxMbps": 12.2373664,
+        "txMbps": 0.0627424
+      },
+      "eth0": {
+        "rxBytes": 18467207670,
+        "txBytes": 656140366,
+        "rxMbps": 27.0320608,
+        "txMbps": 0.5705904
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:22:48.000Z",
+      "rawTimestamp": 1778851368,
+      "cpu": 7.2,
+      "memUsed": 627,
+      "memTotal": 1968,
+      "memPercent": 31.9,
+      "loadAvg": 0.07,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8437260048,
+        "txBytes": 156562628,
+        "handshakes": 25,
+        "rxMbps": 13.246128,
+        "txMbps": 0.2823168
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7968904343,
+        "txBytes": 44945647,
+        "rxMbps": 12.7400992,
+        "txMbps": 0.0631904
+      },
+      "eth0": {
+        "rxBytes": 18501140784,
+        "txBytes": 656851528,
+        "rxMbps": 27.1464912,
+        "txMbps": 0.5689296
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:22:58.000Z",
+      "rawTimestamp": 1778851378,
+      "cpu": 8.2,
+      "memUsed": 628,
+      "memTotal": 1968,
+      "memPercent": 31.9,
+      "loadAvg": 0.06,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8454097188,
+        "txBytes": 156919172,
+        "handshakes": 25,
+        "rxMbps": 13.469712,
+        "txMbps": 0.2852352
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 7984977807,
+        "txBytes": 45028223,
+        "rxMbps": 12.8587712,
+        "txMbps": 0.0660608
+      },
+      "eth0": {
+        "rxBytes": 18535790862,
+        "txBytes": 657581764,
+        "rxMbps": 27.7200624,
+        "txMbps": 0.5841888
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:23:08.000Z",
+      "rawTimestamp": 1778851388,
+      "cpu": 9,
+      "memUsed": 628,
+      "memTotal": 1968,
+      "memPercent": 31.9,
+      "loadAvg": 0.05,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8470795188,
+        "txBytes": 157290116,
+        "handshakes": 25,
+        "rxMbps": 13.3584,
+        "txMbps": 0.2967552
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8000389775,
+        "txBytes": 45104611,
+        "rxMbps": 12.3295744,
+        "txMbps": 0.0611104
+      },
+      "eth0": {
+        "rxBytes": 18569725070,
+        "txBytes": 658318962,
+        "rxMbps": 27.1473664,
+        "txMbps": 0.5897584
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:23:18.000Z",
+      "rawTimestamp": 1778851398,
+      "cpu": 9,
+      "memUsed": 628,
+      "memTotal": 1968,
+      "memPercent": 31.9,
+      "loadAvg": 0.04,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8487075768,
+        "txBytes": 157647620,
+        "handshakes": 25,
+        "rxMbps": 13.024464,
+        "txMbps": 0.2860032
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8016210495,
+        "txBytes": 45192723,
+        "rxMbps": 12.656576,
+        "txMbps": 0.0704896
+      },
+      "eth0": {
+        "rxBytes": 18603805160,
+        "txBytes": 659070612,
+        "rxMbps": 27.264072,
+        "txMbps": 0.60132
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:23:28.000Z",
+      "rawTimestamp": 1778851408,
+      "cpu": 7,
+      "memUsed": 628,
+      "memTotal": 1968,
+      "memPercent": 31.9,
+      "loadAvg": 0.04,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8503633428,
+        "txBytes": 157993700,
+        "handshakes": 25,
+        "rxMbps": 13.246128,
+        "txMbps": 0.276864
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8031492743,
+        "txBytes": 45270619,
+        "rxMbps": 12.2257984,
+        "txMbps": 0.0623168
+      },
+      "eth0": {
+        "rxBytes": 18637308551,
+        "txBytes": 659773393,
+        "rxMbps": 26.8027128,
+        "txMbps": 0.5622248
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:23:38.000Z",
+      "rawTimestamp": 1778851418,
+      "cpu": 8.1,
+      "memUsed": 629,
+      "memTotal": 1968,
+      "memPercent": 32,
+      "loadAvg": 0.03,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8520191088,
+        "txBytes": 158343236,
+        "handshakes": 25,
+        "rxMbps": 13.246128,
+        "txMbps": 0.2796288
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8047568027,
+        "txBytes": 45354911,
+        "rxMbps": 12.8602272,
+        "txMbps": 0.0674336
+      },
+      "eth0": {
+        "rxBytes": 18671957621,
+        "txBytes": 660504343,
+        "rxMbps": 27.719256,
+        "txMbps": 0.58476
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:23:48.000Z",
+      "rawTimestamp": 1778851428,
+      "cpu": 8.2,
+      "memUsed": 629,
+      "memTotal": 1968,
+      "memPercent": 32,
+      "loadAvg": 0.02,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8537166168,
+        "txBytes": 158699012,
+        "handshakes": 25,
+        "rxMbps": 13.580064,
+        "txMbps": 0.2846208
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8063244323,
+        "txBytes": 45433379,
+        "rxMbps": 12.5410368,
+        "txMbps": 0.0627744
+      },
+      "eth0": {
+        "rxBytes": 18706320265,
+        "txBytes": 661221853,
+        "rxMbps": 27.4901152,
+        "txMbps": 0.574008
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:23:58.000Z",
+      "rawTimestamp": 1778851438,
+      "cpu": 7.1,
+      "memUsed": 629,
+      "memTotal": 1968,
+      "memPercent": 32,
+      "loadAvg": 0.02,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8553309468,
+        "txBytes": 159041088,
+        "handshakes": 25,
+        "rxMbps": 12.91464,
+        "txMbps": 0.2736608
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8079051795,
+        "txBytes": 45512055,
+        "rxMbps": 12.6459776,
+        "txMbps": 0.0629408
+      },
+      "eth0": {
+        "rxBytes": 18740478675,
+        "txBytes": 661934003,
+        "rxMbps": 27.326728,
+        "txMbps": 0.56972
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:24:08.000Z",
+      "rawTimestamp": 1778851448,
+      "cpu": 7.1,
+      "memUsed": 628,
+      "memTotal": 1968,
+      "memPercent": 31.9,
+      "loadAvg": 0.02,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8569869768,
+        "txBytes": 159396640,
+        "handshakes": 25,
+        "rxMbps": 13.24824,
+        "txMbps": 0.2844416
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8094215459,
+        "txBytes": 45596279,
+        "rxMbps": 12.1309312,
+        "txMbps": 0.0673792
+      },
+      "eth0": {
+        "rxBytes": 18774030396,
+        "txBytes": 662686093,
+        "rxMbps": 26.8413768,
+        "txMbps": 0.601672
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:24:18.000Z",
+      "rawTimestamp": 1778851458,
+      "cpu": 9,
+      "memUsed": 628,
+      "memTotal": 1968,
+      "memPercent": 31.9,
+      "loadAvg": 0.01,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8586708108,
+        "txBytes": 159758272,
+        "handshakes": 25,
+        "rxMbps": 13.470672,
+        "txMbps": 0.2893056
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8110317907,
+        "txBytes": 45700187,
+        "rxMbps": 12.8819584,
+        "txMbps": 0.0831264
+      },
+      "eth0": {
+        "rxBytes": 18808690586,
+        "txBytes": 663480109,
+        "rxMbps": 27.728152,
+        "txMbps": 0.6352128
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:24:28.000Z",
+      "rawTimestamp": 1778851468,
+      "cpu": 10,
+      "memUsed": 626,
+      "memTotal": 1968,
+      "memPercent": 31.8,
+      "loadAvg": 0.01,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8603406108,
+        "txBytes": 160119232,
+        "handshakes": 25,
+        "rxMbps": 13.3584,
+        "txMbps": 0.288768
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8126011599,
+        "txBytes": 45787339,
+        "rxMbps": 12.5549536,
+        "txMbps": 0.0697216
+      },
+      "eth0": {
+        "rxBytes": 18843061874,
+        "txBytes": 664233913,
+        "rxMbps": 27.4970304,
+        "txMbps": 0.6030432
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:24:38.000Z",
+      "rawTimestamp": 1778851478,
+      "cpu": 4.1,
+      "memUsed": 627,
+      "memTotal": 1968,
+      "memPercent": 31.9,
+      "loadAvg": 0.01,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8619963768,
+        "txBytes": 160470304,
+        "handshakes": 25,
+        "rxMbps": 13.246128,
+        "txMbps": 0.2808576
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8141948751,
+        "txBytes": 45869159,
+        "rxMbps": 12.7497216,
+        "txMbps": 0.065456
+      },
+      "eth0": {
+        "rxBytes": 18877269170,
+        "txBytes": 664954177,
+        "rxMbps": 27.3658368,
+        "txMbps": 0.5762112
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:24:48.000Z",
+      "rawTimestamp": 1778851488,
+      "cpu": 5.1,
+      "memUsed": 627,
+      "memTotal": 1968,
+      "memPercent": 31.9,
+      "loadAvg": 0.01,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8636382288,
+        "txBytes": 160820320,
+        "handshakes": 25,
+        "rxMbps": 13.134816,
+        "txMbps": 0.2800128
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8157500443,
+        "txBytes": 45951903,
+        "rxMbps": 12.4413536,
+        "txMbps": 0.0661952
+      },
+      "eth0": {
+        "rxBytes": 18911346718,
+        "txBytes": 665686231,
+        "rxMbps": 27.2620384,
+        "txMbps": 0.5856432
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:24:58.000Z",
+      "rawTimestamp": 1778851498,
+      "cpu": 7.1,
+      "memUsed": 627,
+      "memTotal": 1968,
+      "memPercent": 31.9,
+      "loadAvg": 0.23,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8653079088,
+        "txBytes": 161181760,
+        "handshakes": 25,
+        "rxMbps": 13.35744,
+        "txMbps": 0.289152
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8173188323,
+        "txBytes": 46038039,
+        "rxMbps": 12.550304,
+        "txMbps": 0.0689088
+      },
+      "eth0": {
+        "rxBytes": 18945282798,
+        "txBytes": 666428092,
+        "rxMbps": 27.148864,
+        "txMbps": 0.5934888
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:25:08.000Z",
+      "rawTimestamp": 1778851508,
+      "cpu": 8.3,
+      "memUsed": 627,
+      "memTotal": 1968,
+      "memPercent": 31.9,
+      "loadAvg": 0.19,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8669775888,
+        "txBytes": 161547040,
+        "handshakes": 25,
+        "rxMbps": 13.35744,
+        "txMbps": 0.292224
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8189275171,
+        "txBytes": 46130039,
+        "rxMbps": 12.8694784,
+        "txMbps": 0.0736
+      },
+      "eth0": {
+        "rxBytes": 18979932876,
+        "txBytes": 667198540,
+        "rxMbps": 27.7200624,
+        "txMbps": 0.6163584
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:25:18.000Z",
+      "rawTimestamp": 1778851518,
+      "cpu": 10.2,
+      "memUsed": 628,
+      "memTotal": 1968,
+      "memPercent": 31.9,
+      "loadAvg": 0.16,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8686476288,
+        "txBytes": 161902336,
+        "handshakes": 25,
+        "rxMbps": 13.36032,
+        "txMbps": 0.2842368
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8204697819,
+        "txBytes": 46213199,
+        "rxMbps": 12.3381184,
+        "txMbps": 0.066528
+      },
+      "eth0": {
+        "rxBytes": 19014014246,
+        "txBytes": 667934734,
+        "rxMbps": 27.265096,
+        "txMbps": 0.5889552
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:25:28.000Z",
+      "rawTimestamp": 1778851528,
+      "cpu": 7.1,
+      "memUsed": 628,
+      "memTotal": 1968,
+      "memPercent": 31.9,
+      "loadAvg": 0.14,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8702894808,
+        "txBytes": 162253888,
+        "handshakes": 25,
+        "rxMbps": 13.134816,
+        "txMbps": 0.2812416
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8220507943,
+        "txBytes": 46294319,
+        "rxMbps": 12.6480992,
+        "txMbps": 0.064896
+      },
+      "eth0": {
+        "rxBytes": 19047947176,
+        "txBytes": 668653102,
+        "rxMbps": 27.146344,
+        "txMbps": 0.5746944
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:25:38.000Z",
+      "rawTimestamp": 1778851538,
+      "cpu": 8,
+      "memUsed": 628,
+      "memTotal": 1968,
+      "memPercent": 31.9,
+      "loadAvg": 0.11,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8719314528,
+        "txBytes": 162611872,
+        "handshakes": 25,
+        "rxMbps": 13.135776,
+        "txMbps": 0.2863872
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8235923155,
+        "txBytes": 46372591,
+        "rxMbps": 12.3321696,
+        "txMbps": 0.0626176
+      },
+      "eth0": {
+        "rxBytes": 19081596238,
+        "txBytes": 669376522,
+        "rxMbps": 26.9192496,
+        "txMbps": 0.578736
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:25:48.000Z",
+      "rawTimestamp": 1778851548,
+      "cpu": 7.1,
+      "memUsed": 628,
+      "memTotal": 1968,
+      "memPercent": 31.9,
+      "loadAvg": 0.1,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8735872188,
+        "txBytes": 162962848,
+        "handshakes": 25,
+        "rxMbps": 13.246128,
+        "txMbps": 0.2807808
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8251882155,
+        "txBytes": 46468491,
+        "rxMbps": 12.7672,
+        "txMbps": 0.07672
+      },
+      "eth0": {
+        "rxBytes": 19115985232,
+        "txBytes": 670138996,
+        "rxMbps": 27.5111952,
+        "txMbps": 0.6099792
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:25:58.000Z",
+      "rawTimestamp": 1778851558,
+      "cpu": 9.1,
+      "memUsed": 629,
+      "memTotal": 1968,
+      "memPercent": 32,
+      "loadAvg": 0.08,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8752851828,
+        "txBytes": 163339984,
+        "handshakes": 25,
+        "rxMbps": 13.583712,
+        "txMbps": 0.3017088
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8267596555,
+        "txBytes": 46573815,
+        "rxMbps": 12.57152,
+        "txMbps": 0.0842592
+      },
+      "eth0": {
+        "rxBytes": 19150527234,
+        "txBytes": 670961404,
+        "rxMbps": 27.6336016,
+        "txMbps": 0.6579264
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:26:08.000Z",
+      "rawTimestamp": 1778851568,
+      "cpu": 8.9,
+      "memUsed": 629,
+      "memTotal": 1968,
+      "memPercent": 32,
+      "loadAvg": 0.07,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8768995608,
+        "txBytes": 163724796,
+        "handshakes": 25,
+        "rxMbps": 12.915024,
+        "txMbps": 0.3078496
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8283462723,
+        "txBytes": 46694843,
+        "rxMbps": 12.6929344,
+        "txMbps": 0.0968224
+      },
+      "eth0": {
+        "rxBytes": 19184554453,
+        "txBytes": 671858194,
+        "rxMbps": 27.2217752,
+        "txMbps": 0.717432
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:26:18.000Z",
+      "rawTimestamp": 1778851578,
+      "cpu": 4.1,
+      "memUsed": 629,
+      "memTotal": 1968,
+      "memPercent": 32,
+      "loadAvg": 0.06,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8785697208,
+        "txBytes": 164108988,
+        "handshakes": 25,
+        "rxMbps": 13.36128,
+        "txMbps": 0.3073536
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8298542771,
+        "txBytes": 46813115,
+        "rxMbps": 12.0640384,
+        "txMbps": 0.0946176
+      },
+      "eth0": {
+        "rxBytes": 19217922363,
+        "txBytes": 672722728,
+        "rxMbps": 26.694328,
+        "txMbps": 0.6916272
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    },
+    {
+      "timestamp": "2026-05-15T13:26:28.000Z",
+      "rawTimestamp": 1778851588,
+      "cpu": 7.1,
+      "memUsed": 629,
+      "memTotal": 1968,
+      "memPercent": 32,
+      "loadAvg": 0.05,
+      "wg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8802254868,
+        "txBytes": 164459676,
+        "handshakes": 25,
+        "rxMbps": 13.246128,
+        "txMbps": 0.2805504
+      },
+      "awg": {
+        "peers": 25,
+        "active": 25,
+        "rxBytes": 8314654103,
+        "txBytes": 46907443,
+        "rxMbps": 12.8890656,
+        "txMbps": 0.0754624
+      },
+      "eth0": {
+        "rxBytes": 19252631107,
+        "txBytes": 673482106,
+        "rxMbps": 27.7669952,
+        "txMbps": 0.6075024
+      },
+      "packetDrops": 0,
+      "totalPeers": 50,
+      "_prevDrops": 0
+    }
+  ],
+  "config": {
+    "target": {
+      "ip": "152.42.207.225",
+      "wgInterface": "wg0",
+      "awgInterface": "awg0"
+    },
+    "test": {
+      "wireguard": true,
+      "amneziawg": true,
+      "mode": "simultaneous",
+      "duration": 600
+    },
+    "peers": {
+      "wg": 150,
+      "awg": 150,
+      "discoverMax": 300
+    },
+    "wave": {
+      "enabled": true,
+      "size": 25,
+      "interval": 60
+    },
+    "traffic": {
+      "mode": "iperf",
+      "pingInterval": 1,
+      "iperfBandwidth": "500K"
+    }
+  }
+}

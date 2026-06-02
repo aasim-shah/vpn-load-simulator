@@ -1,0 +1,211 @@
+{
+  "evaluatedAt": "2026-05-13T18:32:28.499Z",
+  "serverIp": "223.123.65.112",
+  "grade": "B",
+  "score": 77,
+  "goNoGo": "GO",
+  "gradeBreakdown": {
+    "bandwidth": {
+      "points": 24,
+      "max": 30,
+      "label": "Good (100–199 Mbps)"
+    },
+    "peers": {
+      "points": 24,
+      "max": 30,
+      "label": "Good (100–199 peers)"
+    },
+    "latency": {
+      "points": 12,
+      "max": 20,
+      "label": "Acceptable (≤100ms tunnel avg)"
+    },
+    "stability": {
+      "points": 17,
+      "max": 20,
+      "label": "Minor packet drops (no sustained degradation)"
+    }
+  },
+  "gamingSuitability": {
+    "suitable": "marginal",
+    "tier": "marginal",
+    "label": "Marginal — jitter 1.7ms (fast-paced games may suffer)"
+  },
+  "maxStablePeers": 153,
+  "hardLimits": {
+    "cpuCeilingPeers": 180,
+    "bandwidthCeilingMbps": 81,
+    "rawBandwidthMbps": 101.2,
+    "nicSpeedMbps": 1000,
+    "bindingConstraint": "bandwidth",
+    "peakJitterMs": 1.72,
+    "peakLatencyMs": 99.7,
+    "peakLossPct": 0
+  },
+  "speedProbe": {
+    "downloadMbps": 101.24,
+    "uploadMbps": 103.45,
+    "pingMs": 53.854,
+    "nicSpeedMbps": 1000
+  },
+  "latency": {
+    "baseline": null,
+    "underLoad": {
+      "minMs": 95.33,
+      "avgMs": 99.72,
+      "maxMs": 113.69,
+      "jitterMs": 1.72,
+      "lossPercent": 0,
+      "sampledPeers": 5
+    },
+    "waveHistory": [
+      {
+        "waveNum": 1,
+        "totalPeers": 50,
+        "wg": {
+          "minMs": 95.35,
+          "avgMs": 98.42,
+          "maxMs": 103.31,
+          "jitterMs": 0.4,
+          "lossPercent": 0,
+          "sampledPeers": 5
+        },
+        "awg": null
+      },
+      {
+        "waveNum": 2,
+        "totalPeers": 100,
+        "wg": {
+          "minMs": 95.33,
+          "avgMs": 99.72,
+          "maxMs": 113.69,
+          "jitterMs": 1.72,
+          "lossPercent": 0,
+          "sampledPeers": 5
+        },
+        "awg": null
+      }
+    ]
+  },
+  "stability": {
+    "packetDropsOccurred": true,
+    "firstDropAt": "2026-05-13T18:12:52.000Z",
+    "degradation": null,
+    "discoverResult": null
+  },
+  "capacityByProfile": [
+    {
+      "key": "gaming",
+      "label": "Online gaming",
+      "mbpsPerUser": 3,
+      "concurrentCap": 26,
+      "registeredCap": 74,
+      "monthlyUsers": null,
+      "bottleneck": "bandwidth",
+      "suitable": false,
+      "suitabilityNote": "latency 100ms > 50ms limit"
+    },
+    {
+      "key": "voip",
+      "label": "VoIP / video calling",
+      "mbpsPerUser": 1.5,
+      "concurrentCap": 53,
+      "registeredCap": 151,
+      "monthlyUsers": null,
+      "bottleneck": "bandwidth",
+      "suitable": true,
+      "suitabilityNote": "jitter 1.7ms, latency 100ms, loss 0.0%"
+    },
+    {
+      "key": "light",
+      "label": "Light browsing / messaging",
+      "mbpsPerUser": 0.5,
+      "concurrentCap": 161,
+      "registeredCap": 460,
+      "monthlyUsers": null,
+      "bottleneck": "bandwidth",
+      "suitable": true,
+      "suitabilityNote": null
+    },
+    {
+      "key": "hd",
+      "label": "HD streaming (1080p)",
+      "mbpsPerUser": 5,
+      "concurrentCap": 16,
+      "registeredCap": 46,
+      "monthlyUsers": null,
+      "bottleneck": "bandwidth",
+      "suitable": true,
+      "suitabilityNote": null
+    },
+    {
+      "key": "4k",
+      "label": "4K streaming",
+      "mbpsPerUser": 25,
+      "concurrentCap": 3,
+      "registeredCap": 9,
+      "monthlyUsers": null,
+      "bottleneck": "bandwidth",
+      "suitable": true,
+      "suitabilityNote": null
+    },
+    {
+      "key": "8k",
+      "label": "8K streaming",
+      "mbpsPerUser": 100,
+      "concurrentCap": 0,
+      "registeredCap": 0,
+      "monthlyUsers": null,
+      "bottleneck": "bandwidth",
+      "suitable": true,
+      "suitabilityNote": null
+    },
+    {
+      "key": "download",
+      "label": "Heavy downloads / P2P",
+      "mbpsPerUser": 50,
+      "concurrentCap": 1,
+      "registeredCap": 3,
+      "monthlyUsers": null,
+      "bottleneck": "bandwidth",
+      "suitable": true,
+      "suitabilityNote": null
+    },
+    {
+      "key": "mixed",
+      "label": "Mixed realistic (recommended)",
+      "mbpsPerUser": 8,
+      "concurrentCap": 10,
+      "registeredCap": 29,
+      "monthlyUsers": null,
+      "bottleneck": "bandwidth",
+      "suitable": true,
+      "suitabilityNote": null
+    }
+  ],
+  "hardware": {
+    "cpuCores": 2,
+    "cpuModel": "Intel Xeon Processor (Icelake)",
+    "cpuFreqGhz": 2.8,
+    "cryptoAes256Mbps": null,
+    "cryptoChacha20Mbps": null,
+    "ramTotalMb": 3910,
+    "ramAvailableMb": 3264,
+    "diskFreeGb": 82,
+    "perPeerMemEstimateMb": 5
+  },
+  "serverInfo": {
+    "ip": "223.123.65.112",
+    "hostname": "ecs-79048169",
+    "os": "Ubuntu 22.04.3 LTS",
+    "kernel": "5.15.0-86-generic",
+    "uptimeSecs": 6995385,
+    "uptimeHuman": "80d 23h 9m",
+    "loadAvg": {
+      "1m": 0,
+      "5m": 0,
+      "15m": 0.04
+    }
+  },
+  "recommendation": "Server has significant headroom at current tested load. Peak CPU was only 27%. Safe to increase peer counts or use this server for higher loads. AmneziaWG adds 49.6% lighter per-peer overhead vs WireGuard."
+}

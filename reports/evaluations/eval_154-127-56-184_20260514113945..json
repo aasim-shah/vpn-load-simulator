@@ -1,0 +1,195 @@
+{
+  "evaluatedAt": "2026-05-14T11:39:45.362Z",
+  "serverIp": "154.127.56.184",
+  "grade": "C",
+  "score": 61,
+  "goNoGo": "CONDITIONAL",
+  "gradeBreakdown": {
+    "bandwidth": {
+      "points": 24,
+      "max": 30,
+      "label": "Good (100–199 Mbps)"
+    },
+    "peers": {
+      "points": 24,
+      "max": 30,
+      "label": "Good (100–199 peers)"
+    },
+    "latency": {
+      "points": 10,
+      "max": 20,
+      "label": "Unknown (no tunnel latency data — partial credit)"
+    },
+    "stability": {
+      "points": 3,
+      "max": 20,
+      "label": "Early degradation (at 33% of max tested peers)"
+    }
+  },
+  "gamingSuitability": {
+    "suitable": null,
+    "tier": "unknown",
+    "label": "No tunnel latency data — cannot assess gaming suitability"
+  },
+  "maxStablePeers": 150,
+  "hardLimits": {
+    "cpuCeilingPeers": 467,
+    "bandwidthCeilingMbps": 121.6,
+    "rawBandwidthMbps": 152,
+    "nicSpeedMbps": 1000,
+    "bindingConstraint": "bandwidth",
+    "peakJitterMs": null,
+    "peakLatencyMs": null,
+    "peakLossPct": 0
+  },
+  "speedProbe": {
+    "downloadMbps": 152,
+    "uploadMbps": 0,
+    "pingMs": null,
+    "nicSpeedMbps": 1000
+  },
+  "latency": {
+    "baseline": {
+      "minMs": 294.88,
+      "avgMs": 304.308,
+      "maxMs": 309.115,
+      "jitterMs": 5.027,
+      "lossPercent": 0
+    },
+    "underLoad": null,
+    "waveHistory": []
+  },
+  "stability": {
+    "packetDropsOccurred": true,
+    "firstDropAt": "2026-05-14T11:12:36.000Z",
+    "degradation": {
+      "degradedAt": "2026-05-14T11:12:46.000Z",
+      "peerCountAtDegradation": 50,
+      "cause": "Packet drops spiking (1510 → 1517)"
+    },
+    "discoverResult": null
+  },
+  "capacityByProfile": [
+    {
+      "key": "gaming",
+      "label": "Online gaming",
+      "mbpsPerUser": 3,
+      "concurrencyRatio": 0.25,
+      "concurrentCap": 40,
+      "registeredCap": 160,
+      "monthlyUsers": null,
+      "bottleneck": "bandwidth",
+      "suitable": null,
+      "suitabilityNote": "no tunnel latency data collected"
+    },
+    {
+      "key": "voip",
+      "label": "VoIP / video calling",
+      "mbpsPerUser": 1.5,
+      "concurrencyRatio": 0.12,
+      "concurrentCap": 81,
+      "registeredCap": 675,
+      "monthlyUsers": null,
+      "bottleneck": "bandwidth",
+      "suitable": null,
+      "suitabilityNote": "no tunnel latency data collected"
+    },
+    {
+      "key": "light",
+      "label": "Light browsing / messaging",
+      "mbpsPerUser": 0.5,
+      "concurrencyRatio": 0.1,
+      "concurrentCap": 243,
+      "registeredCap": 2430,
+      "monthlyUsers": null,
+      "bottleneck": "bandwidth",
+      "suitable": true,
+      "suitabilityNote": null
+    },
+    {
+      "key": "hd",
+      "label": "HD streaming (1080p)",
+      "mbpsPerUser": 5,
+      "concurrencyRatio": 0.18,
+      "concurrentCap": 24,
+      "registeredCap": 133,
+      "monthlyUsers": null,
+      "bottleneck": "bandwidth",
+      "suitable": true,
+      "suitabilityNote": null
+    },
+    {
+      "key": "4k",
+      "label": "4K streaming",
+      "mbpsPerUser": 15,
+      "concurrencyRatio": 0.18,
+      "concurrentCap": 8,
+      "registeredCap": 44,
+      "monthlyUsers": null,
+      "bottleneck": "bandwidth",
+      "suitable": true,
+      "suitabilityNote": null
+    },
+    {
+      "key": "8k",
+      "label": "8K streaming",
+      "mbpsPerUser": 50,
+      "concurrencyRatio": 0.12,
+      "concurrentCap": 2,
+      "registeredCap": 17,
+      "monthlyUsers": null,
+      "bottleneck": "bandwidth",
+      "suitable": true,
+      "suitabilityNote": null
+    },
+    {
+      "key": "download",
+      "label": "Heavy downloads / P2P",
+      "mbpsPerUser": 50,
+      "concurrencyRatio": 0.25,
+      "concurrentCap": 2,
+      "registeredCap": 8,
+      "monthlyUsers": null,
+      "bottleneck": "bandwidth",
+      "suitable": true,
+      "suitabilityNote": null
+    },
+    {
+      "key": "mixed",
+      "label": "Mixed realistic (recommended)",
+      "mbpsPerUser": 8,
+      "concurrencyRatio": 0.35,
+      "concurrentCap": 15,
+      "registeredCap": 43,
+      "monthlyUsers": null,
+      "bottleneck": "bandwidth",
+      "suitable": true,
+      "suitabilityNote": null
+    }
+  ],
+  "hardware": {
+    "cpuCores": 2,
+    "cpuModel": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
+    "cpuFreqGhz": 2.6,
+    "cryptoAes256Mbps": null,
+    "cryptoChacha20Mbps": null,
+    "ramTotalMb": 1966,
+    "ramAvailableMb": 1351,
+    "diskFreeGb": 44,
+    "perPeerMemEstimateMb": 5
+  },
+  "serverInfo": {
+    "ip": "154.127.56.184",
+    "hostname": "AW-VPN-Canada-Toronto-Ul-F",
+    "os": "Ubuntu 24.04.4 LTS",
+    "kernel": "6.8.0-111-generic",
+    "uptimeSecs": 2517,
+    "uptimeHuman": "41m",
+    "loadAvg": {
+      "1m": 0.1,
+      "5m": 0.28,
+      "15m": 0.29
+    }
+  },
+  "recommendation": "Performance degraded at 50 peers. Cause: Packet drops spiking (1510 → 1517). Consider reducing peer counts or upgrading server resources."
+}

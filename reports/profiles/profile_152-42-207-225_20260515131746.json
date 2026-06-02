@@ -1,0 +1,75 @@
+{
+  "capturedAt": "2026-05-15T13:17:46.710Z",
+  "server": {
+    "ip": "152.42.207.225",
+    "hostname": "vpn-server-benchmarking",
+    "os": "Ubuntu 24.04.3 LTS",
+    "kernel": "6.8.0-71-generic",
+    "uptimeSecs": 8812,
+    "uptimeHuman": "2h 26m",
+    "loadAvg": {
+      "1m": 0.27,
+      "5m": 0.36,
+      "15m": 0.44
+    }
+  },
+  "hardware": {
+    "cpuCores": 1,
+    "cpuModel": "DO-Regular",
+    "cpuFreqGhz": 2.49,
+    "cryptoAes256Mbps": null,
+    "cryptoChacha20Mbps": null,
+    "perPeerMemEstimateMb": 5,
+    "ram": {
+      "totalMb": 1968,
+      "usedMb": 649,
+      "freeMb": 269,
+      "availableMb": 1318,
+      "usedPercent": 33
+    },
+    "disk": {
+      "totalGb": 48,
+      "freeGb": 44,
+      "usedPercent": 8.3
+    }
+  },
+  "network": {
+    "mtu": 1500,
+    "nicSpeedMbps": 1000,
+    "downloadMbps": 3083.91,
+    "uploadMbps": 1814.74,
+    "effectiveMbps": 3083.91,
+    "bandwidthCeilingMbps": 2467.1
+  },
+  "vpn": {
+    "wireguard": {
+      "available": true,
+      "interfaces": [
+        "wg0"
+      ],
+      "currentPeers": 0,
+      "listenPort": 51820
+    },
+    "amneziawg": {
+      "available": true,
+      "interfaces": [
+        "awg0"
+      ],
+      "currentPeers": 0,
+      "listenPort": 51821
+    },
+    "openvpn": {
+      "available": true
+    }
+  },
+  "capacityBaseline": {
+    "note": "Static pre-test estimates — load-test report has measured values",
+    "estMaxActivePeersByCpu": 300,
+    "estMaxPeersByRam": 210,
+    "estMaxActivePeersByBandwidth": 2467,
+    "estMaxRegisteredUsersByBandwidth": 7049,
+    "cryptoCapPeers": null,
+    "estSafeActivePeers": 210,
+    "bindingConstraint": "RAM"
+  }
+}

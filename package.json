@@ -1,0 +1,26 @@
+{
+  "name": "vpn-load-simulator",
+  "version": "1.0.0",
+  "description": "WireGuard and AmneziaWG load testing tool",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "api": "node api.js",
+    "wg-only": "node index.js --wg-only",
+    "awg-only": "node index.js --awg-only",
+    "cleanup": "node index.js --cleanup",
+    "dry-run": "node index.js --dry-run",
+    "discover": "node index.js --discover",
+    "fetch-pubkeys": "node scripts/fetch-pubkeys.js",
+    "fetch-pubkeys:wg": "node scripts/fetch-pubkeys.js --wg-only",
+    "fetch-pubkeys:awg": "node scripts/fetch-pubkeys.js --awg-only",
+    "tune": "node scripts/tune-remote.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.10.0",
+    "dotenv": "^16.4.5",
+    "express": "^5.2.1",
+    "node-ssh": "^13.2.0",
+    "uuid": "^14.0.0"
+  }
+}

@@ -1,0 +1,136 @@
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+VPN SERVER EVALUATION REPORT — May 15, 2026 at 07:17:07 PM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Grade: C  (63/100)      Decision: CONDITIONAL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Bandwidth  30/30  — Exceptional (≥1 Gbps)
+  Peers      0/30  — Poor (<10 peers)
+  Latency    20/20  — Excellent (≤10ms tunnel avg)
+  Stability  13/20  — Degradation at high load (100% of peers)
+  Gaming     EXCELLENT  — Excellent — jitter 4.4ms, 3ms latency, 0% loss
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Test Duration:     8.5 minutes
+Peers Tested:      WireGuard: 25 | AmneziaWG: 25 | Total: 50
+Max Stable Peers:  0 (degraded at 50: Tunnel latency 3ms > 2× baseline (1ms))
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SERVER CAPACITY CARD — 152.42.207.225
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  CPU ceiling:     ~98 concurrent peers  (at 80% utilization)
+  Bandwidth cap:   2467.13 Mbps effective  (measured: 3083.91 Mbps | NIC: 1000 Mbps)
+  Tunnel quality:  jitter 4.4ms | latency 3ms | loss 0%  |  Gaming: ✓ EXCELLENT
+  Max tested:      0 peers  — no degradation detected at this load
+  Binding limit:   CPU  — upgrade CPU or add servers to support more peers
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Server Profile  (captured 2026-05-15T13:17:46.710Z)
+  Host:    vpn-server-benchmarking (152.42.207.225)  |  Ubuntu 24.04.3 LTS  |  kernel 6.8.0-71-generic
+  Uptime:  2h 26m  |  Load avg 0.27 / 0.36 / 0.44
+  CPU:     1 cores — DO-Regular  @ 2.49 GHz
+  RAM:     1318 MB available / 1968 MB total  (33% used)  |  ~5 MB per WG peer
+  Disk:    44 GB free / 48 GB total  (8.3% used)
+  Network: DL 3083.91 Mbps | UL 1814.74 Mbps | NIC 1000 Mbps | MTU 1500 | ceiling 2467.1 Mbps
+  VPN:     WG [wg0] 0 peers  |  AWG [awg0] 0 peers  |  OpenVPN active
+  Pre-test estimates (static, before load test):
+    CPU-bound:  ~300 active peers max
+    BW-bound:   ~2467 active / ~7049 registered (35% concurrency)
+    Safe limit: ~210 active peers  [binding: RAM]
+
+Protocol Comparison:
+Protocol      Peak Mbps    Avg Mbps    Per Peer     Overhead vs WG
+────────────────────────────────────────────────────────────────────────
+WireGuard     13.91        10.82       0.433 Mbps   baseline
+AmneziaWG     12.97        10.08       0.403 Mbps   -6.9% lighter
+
+Server Stats at Peak Load (50 total peers):
+  CPU:           41% peak / 7.5% avg
+  Memory:        32.7% peak
+  eth0 total:    28.45 Mbps peak
+  Packet drops:  NONE ✓
+
+Degradation point: Not reached at tested peer counts
+
+Latency History (per wave):
+  Baseline (no VPN):  avg 1.0ms | jitter 0.6ms | loss 0%
+  Peers     Avg RTT     Min       Max       Jitter      Loss%     Protocol
+  ────────────────────────────────────────────────────────────────────
+  50        3.0ms       0.5ms     99.7ms    4.4ms       0%        WG
+
+Capacity by Use-Case  (per-profile concurrency rates: 10–35% of registered users active at peak hour)
+  Profile                           Mbps/user   Concurrent   Registered    Monthly       Limit        Suitable?
+  ────────────────────────────────────────────────────────────────────────────────────────────────────
+  Online gaming                     3           ~98          ~392          N/A           CPU          YES ✓ (jitter 4.4ms, latency 3ms, loss 0.0%)
+  VoIP / video calling              1.5         ~98          ~817          N/A           CPU          YES ✓ (jitter 4.4ms, latency 3ms, loss 0.0%)
+  Light browsing / messaging        0.5         ~98          ~980          N/A           CPU          YES ✓
+  HD streaming (1080p)              5           ~98          ~544          N/A           CPU          YES ✓
+  4K streaming                      15          ~98          ~544          N/A           CPU          YES ✓
+  8K streaming                      50          ~49          ~408          N/A           bandwidth    YES ✓
+  Heavy downloads / P2P             50          ~49          ~196          N/A           bandwidth    YES ✓
+  Mixed realistic (recommended)     8           ~98          ~280          N/A           CPU          YES ✓
+
+  CPU ceiling:  ~98 concurrent peers (80% CPU limit)
+  BW ceiling:   ~2467.13 Mbps effective (measured: 3083.91 Mbps | NIC: 1000 Mbps)
+
+Recommendation:
+Server has significant headroom at current tested load. Peak CPU was only 41%. Safe to increase peer counts or use this server for higher loads. AmneziaWG adds 6.9% lighter per-peer overhead vs WireGuard. Excellent for latency-sensitive workloads (gaming, VoIP).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+METRICS LOG  (52 snapshots, 10s interval)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TIME                      CPU%    MEM%    WG_P   WG_Mbps   AWG_P   AWG_Mbps   ETH_Mbps   DROPS
+────────────────────────────────────────────────────────────────────────
+2026-05-15 13:17:58  0.0%    33%     25     0.0       25      0.0        0.0        0
+2026-05-15 13:18:08  1.0%    33%     25     0.0       25      0.0        0.0        0
+2026-05-15 13:18:18  41.0%   33%     25     0.0       25      0.0        0.0        0
+2026-05-15 13:18:28  2.0%    32%     25     0.0       25      0.0        0.0        0
+2026-05-15 13:18:38  5.0%    31%     25     0.0       25      0.0        0.0        0
+2026-05-15 13:18:48  1.0%    31%     25     0.0       25      0.0        0.0        0
+2026-05-15 13:18:58  1.0%    31%     25     0.0       25      0.0        0.0        0
+2026-05-15 13:19:08  1.0%    31%     25     0.0       25      0.0        0.0        0
+2026-05-15 13:19:18  1.0%    31%     25     0.0       25      0.0        0.0        0
+2026-05-15 13:19:28  9.1%    31%     25     0.6       25      0.5        1.2        0
+2026-05-15 13:19:38  7.0%    31%     25     7.5       25      6.6        15.2       0
+2026-05-15 13:19:48  6.1%    31%     25     12.2      25      10.4       24.1       0
+2026-05-15 13:19:58  8.1%    31%     25     13.6      25      12.9       28.4       0
+2026-05-15 13:20:08  10.1%   31%     25     13.9      25      12.7       28.3       0
+2026-05-15 13:20:18  8.0%    31%     25     13.5      25      12.9       28.3       0
+2026-05-15 13:20:28  7.1%    31%     25     13.5      25      12.6       27.8       0
+2026-05-15 13:20:38  7.1%    31%     25     13.6      25      12.7       28.0       0
+2026-05-15 13:20:48  9.1%    32%     25     13.6      25      12.8       28.1       0
+2026-05-15 13:20:58  7.1%    32%     25     13.7      25      12.6       27.9       0
+2026-05-15 13:21:08  7.0%    32%     25     13.3      25      12.7       27.9       0
+2026-05-15 13:21:18  7.0%    32%     25     13.5      25      12.4       27.5       0
+2026-05-15 13:21:28  10.0%   32%     25     13.6      25      12.8       28.2       0
+2026-05-15 13:21:38  13.4%   32%     25     13.8      25      12.5       28.0       0
+2026-05-15 13:21:48  9.0%    32%     25     13.3      25      12.8       28.1       0
+2026-05-15 13:21:58  7.9%    32%     25     13.4      25      12.2       27.3       0
+2026-05-15 13:22:08  6.1%    32%     25     13.8      25      13.0       28.4       0
+2026-05-15 13:22:18  9.1%    32%     25     13.7      25      12.8       28.3       0
+2026-05-15 13:22:28  7.1%    32%     25     13.5      25      12.7       28.1       0
+2026-05-15 13:22:38  7.0%    32%     25     13.4      25      12.3       27.6       0
+2026-05-15 13:22:48  7.2%    32%     25     13.5      25      12.8       27.7       0
+2026-05-15 13:22:58  8.2%    32%     25     13.8      25      12.9       28.3       0
+2026-05-15 13:23:08  9.0%    32%     25     13.7      25      12.4       27.7       0
+2026-05-15 13:23:18  9.0%    32%     25     13.3      25      12.7       27.9       0
+2026-05-15 13:23:28  7.0%    32%     25     13.5      25      12.3       27.4       0
+2026-05-15 13:23:38  8.1%    32%     25     13.5      25      12.9       28.3       0
+2026-05-15 13:23:48  8.2%    32%     25     13.9      25      12.6       28.1       0
+2026-05-15 13:23:58  7.1%    32%     25     13.2      25      12.7       27.9       0
+2026-05-15 13:24:08  7.1%    32%     25     13.5      25      12.2       27.4       0
+2026-05-15 13:24:18  9.0%    32%     25     13.8      25      13.0       28.4       0
+2026-05-15 13:24:28  10.0%   32%     25     13.6      25      12.6       28.1       0
+2026-05-15 13:24:38  4.1%    32%     25     13.5      25      12.8       27.9       0
+2026-05-15 13:24:48  5.1%    32%     25     13.4      25      12.5       27.8       0
+2026-05-15 13:24:58  7.1%    32%     25     13.6      25      12.6       27.7       0
+2026-05-15 13:25:08  8.3%    32%     25     13.6      25      12.9       28.3       0
+2026-05-15 13:25:18  10.2%   32%     25     13.6      25      12.4       27.9       0
+2026-05-15 13:25:28  7.1%    32%     25     13.4      25      12.7       27.7       0
+2026-05-15 13:25:38  8.0%    32%     25     13.4      25      12.4       27.5       0
+2026-05-15 13:25:48  7.1%    32%     25     13.5      25      12.8       28.1       0
+2026-05-15 13:25:58  9.1%    32%     25     13.9      25      12.7       28.3       0
+2026-05-15 13:26:08  8.9%    32%     25     13.2      25      12.8       27.9       0
+2026-05-15 13:26:18  4.1%    32%     25     13.7      25      12.2       27.4       0
+2026-05-15 13:26:28  7.1%    32%     25     13.5      25      13.0       28.4       0

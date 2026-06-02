@@ -1,0 +1,264 @@
+{
+  "evaluatedAt": "2026-05-19T09:25:16.168Z",
+  "serverIp": "158.51.123.239",
+  "grade": "C",
+  "score": 74,
+  "goNoGo": "CONDITIONAL",
+  "gradeBreakdown": {
+    "bandwidth": {
+      "points": 27,
+      "max": 30,
+      "label": "Very Good (200–499 Mbps)"
+    },
+    "peers": {
+      "points": 30,
+      "max": 30,
+      "label": "Excellent (≥200 peers)"
+    },
+    "latency": {
+      "points": 0,
+      "max": 20,
+      "label": "Bad (>200ms tunnel avg)"
+    },
+    "stability": {
+      "points": 17,
+      "max": 20,
+      "label": "Minor packet drops (no sustained degradation)"
+    }
+  },
+  "gamingSuitability": {
+    "suitable": false,
+    "tier": "poor",
+    "label": "Poor for gaming — latency 208ms > 100ms"
+  },
+  "maxStablePeers": 250,
+  "hardLimits": {
+    "cpuCeilingPeers": 392,
+    "bandwidthCeilingMbps": 175.79,
+    "rawBandwidthMbps": 219.74,
+    "nicSpeedMbps": 1000,
+    "bindingConstraint": "bandwidth",
+    "peakJitterMs": 12.81,
+    "peakLatencyMs": 207.7,
+    "peakLossPct": 0
+  },
+  "speedProbe": {
+    "downloadMbps": 219.74,
+    "uploadMbps": 424.97,
+    "pingMs": 7.266,
+    "nicSpeedMbps": 1000
+  },
+  "latency": {
+    "baseline": {
+      "minMs": 202.884,
+      "avgMs": 203.189,
+      "maxMs": 204.063,
+      "jitterMs": 0.445,
+      "lossPercent": 0
+    },
+    "underLoad": {
+      "minMs": 189.96,
+      "avgMs": 207.69,
+      "maxMs": 449.49,
+      "jitterMs": 12.81,
+      "lossPercent": 0,
+      "sampledPeers": 10
+    },
+    "waveHistory": [
+      {
+        "waveNum": 1,
+        "totalPeers": 50,
+        "wg": null,
+        "awg": {
+          "minMs": 190.32,
+          "avgMs": 200.83,
+          "maxMs": 215.42,
+          "jitterMs": 0.58,
+          "lossPercent": 0,
+          "sampledPeers": 10
+        }
+      },
+      {
+        "waveNum": 2,
+        "totalPeers": 100,
+        "wg": null,
+        "awg": {
+          "minMs": 195.68,
+          "avgMs": 202.98,
+          "maxMs": 227.7,
+          "jitterMs": 1.62,
+          "lossPercent": 0,
+          "sampledPeers": 10
+        }
+      },
+      {
+        "waveNum": 3,
+        "totalPeers": 150,
+        "wg": null,
+        "awg": {
+          "minMs": 196.54,
+          "avgMs": 202.19,
+          "maxMs": 224.98,
+          "jitterMs": 1.41,
+          "lossPercent": 0,
+          "sampledPeers": 10
+        }
+      },
+      {
+        "waveNum": 4,
+        "totalPeers": 200,
+        "wg": null,
+        "awg": {
+          "minMs": 191.17,
+          "avgMs": 200.51,
+          "maxMs": 224.96,
+          "jitterMs": 1.06,
+          "lossPercent": 0,
+          "sampledPeers": 10
+        }
+      },
+      {
+        "waveNum": 5,
+        "totalPeers": 250,
+        "wg": null,
+        "awg": {
+          "minMs": 189.96,
+          "avgMs": 207.69,
+          "maxMs": 449.49,
+          "jitterMs": 12.81,
+          "lossPercent": 0,
+          "sampledPeers": 10
+        }
+      }
+    ]
+  },
+  "stability": {
+    "packetDropsOccurred": true,
+    "firstDropAt": "2026-05-18T21:54:44.000Z",
+    "degradation": null,
+    "discoverResult": null
+  },
+  "capacityByProfile": [
+    {
+      "key": "gaming",
+      "label": "Online gaming",
+      "mbpsPerUser": 3,
+      "concurrencyRatio": 0.25,
+      "concurrentCap": 58,
+      "registeredCap": 232,
+      "monthlyUsers": null,
+      "bottleneck": "bandwidth",
+      "suitable": false,
+      "suitabilityNote": "jitter 12.8ms > 10ms limit, latency 208ms > 50ms limit"
+    },
+    {
+      "key": "voip",
+      "label": "VoIP / video calling",
+      "mbpsPerUser": 1.5,
+      "concurrencyRatio": 0.12,
+      "concurrentCap": 117,
+      "registeredCap": 975,
+      "monthlyUsers": null,
+      "bottleneck": "bandwidth",
+      "suitable": false,
+      "suitabilityNote": "latency 208ms > 100ms limit"
+    },
+    {
+      "key": "light",
+      "label": "Light browsing / messaging",
+      "mbpsPerUser": 0.5,
+      "concurrencyRatio": 0.1,
+      "concurrentCap": 351,
+      "registeredCap": 3510,
+      "monthlyUsers": null,
+      "bottleneck": "bandwidth",
+      "suitable": true,
+      "suitabilityNote": null
+    },
+    {
+      "key": "hd",
+      "label": "HD streaming (1080p)",
+      "mbpsPerUser": 5,
+      "concurrencyRatio": 0.18,
+      "concurrentCap": 35,
+      "registeredCap": 194,
+      "monthlyUsers": null,
+      "bottleneck": "bandwidth",
+      "suitable": true,
+      "suitabilityNote": null
+    },
+    {
+      "key": "4k",
+      "label": "4K streaming",
+      "mbpsPerUser": 15,
+      "concurrencyRatio": 0.18,
+      "concurrentCap": 11,
+      "registeredCap": 61,
+      "monthlyUsers": null,
+      "bottleneck": "bandwidth",
+      "suitable": true,
+      "suitabilityNote": null
+    },
+    {
+      "key": "8k",
+      "label": "8K streaming",
+      "mbpsPerUser": 50,
+      "concurrencyRatio": 0.12,
+      "concurrentCap": 3,
+      "registeredCap": 25,
+      "monthlyUsers": null,
+      "bottleneck": "bandwidth",
+      "suitable": true,
+      "suitabilityNote": null
+    },
+    {
+      "key": "download",
+      "label": "Heavy downloads / P2P",
+      "mbpsPerUser": 50,
+      "concurrencyRatio": 0.25,
+      "concurrentCap": 3,
+      "registeredCap": 12,
+      "monthlyUsers": null,
+      "bottleneck": "bandwidth",
+      "suitable": true,
+      "suitabilityNote": null
+    },
+    {
+      "key": "mixed",
+      "label": "Mixed realistic (recommended)",
+      "mbpsPerUser": 8,
+      "concurrencyRatio": 0.35,
+      "concurrentCap": 21,
+      "registeredCap": 60,
+      "monthlyUsers": null,
+      "bottleneck": "bandwidth",
+      "suitable": true,
+      "suitabilityNote": null
+    }
+  ],
+  "hardware": {
+    "cpuCores": 2,
+    "cpuModel": "Intel Xeon Processor (Skylake, IBRS)",
+    "cpuFreqGhz": 2.1,
+    "cryptoAes256Mbps": null,
+    "cryptoChacha20Mbps": null,
+    "ramTotalMb": 7942,
+    "ramAvailableMb": 7169,
+    "diskFreeGb": 72,
+    "perPeerMemEstimateMb": 5
+  },
+  "serverInfo": {
+    "ip": "158.51.123.239",
+    "hostname": "239-123-51-158.clients.gthost.com",
+    "os": "Ubuntu 24.04 LTS",
+    "kernel": "6.8.0-31-generic",
+    "uptimeSecs": 14768,
+    "uptimeHuman": "4h 6m",
+    "loadAvg": {
+      "1m": 0.57,
+      "5m": 0.13,
+      "15m": 0.04
+    }
+  },
+  "recommendation": "Server is handling load well with moderate CPU usage (51%). Monitor trends as peer counts grow. NOTE: Server is NOT suitable for gaming workloads (Poor for gaming — latency 208ms > 100ms)."
+}

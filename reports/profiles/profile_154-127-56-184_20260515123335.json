@@ -1,0 +1,75 @@
+{
+  "capturedAt": "2026-05-15T12:33:35.964Z",
+  "server": {
+    "ip": "154.127.56.184",
+    "hostname": "AW-VPN-Canada-Toronto-Ul-F",
+    "os": "Ubuntu 24.04.4 LTS",
+    "kernel": "6.8.0-111-generic",
+    "uptimeSecs": 9809,
+    "uptimeHuman": "2h 43m",
+    "loadAvg": {
+      "1m": 0.77,
+      "5m": 0.93,
+      "15m": 0.93
+    }
+  },
+  "hardware": {
+    "cpuCores": 2,
+    "cpuModel": "Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz",
+    "cpuFreqGhz": 2.6,
+    "cryptoAes256Mbps": null,
+    "cryptoChacha20Mbps": null,
+    "perPeerMemEstimateMb": 5,
+    "ram": {
+      "totalMb": 1966,
+      "usedMb": 603,
+      "freeMb": 1096,
+      "availableMb": 1363,
+      "usedPercent": 30.7
+    },
+    "disk": {
+      "totalGb": 48,
+      "freeGb": 43,
+      "usedPercent": 10.4
+    }
+  },
+  "network": {
+    "mtu": 1500,
+    "nicSpeedMbps": 1000,
+    "downloadMbps": 100.09,
+    "uploadMbps": 10.4,
+    "effectiveMbps": 100.09,
+    "bandwidthCeilingMbps": 80.1
+  },
+  "vpn": {
+    "wireguard": {
+      "available": true,
+      "interfaces": [
+        "wg0"
+      ],
+      "currentPeers": 25,
+      "listenPort": 51820
+    },
+    "amneziawg": {
+      "available": true,
+      "interfaces": [
+        "awg0"
+      ],
+      "currentPeers": 25,
+      "listenPort": 51821
+    },
+    "openvpn": {
+      "available": true
+    }
+  },
+  "capacityBaseline": {
+    "note": "Static pre-test estimates — load-test report has measured values",
+    "estMaxActivePeersByCpu": 600,
+    "estMaxPeersByRam": 218,
+    "estMaxActivePeersByBandwidth": 80,
+    "estMaxRegisteredUsersByBandwidth": 229,
+    "cryptoCapPeers": null,
+    "estSafeActivePeers": 80,
+    "bindingConstraint": "bandwidth"
+  }
+}
